@@ -21,6 +21,32 @@ use Test::Warnings    qw( warnings );
 local $ENV{EDITOR} = 'vim';
 
 {
+    my $path = 'lib/Open/This.pm';
+    my $text = "$path: 17 is not an allowed value at line 7, column 11. "
+        . '(Policy: ValuesAndExpressions::ProhibitMagicNumbers)';
+    eq_or_diff(
+        parse_text($text),
+        {
+            file_name     => $path,
+            line_number   => 7,
+            column_number => 11,
+            original_text => $text,
+        },
+        'perlcritic diagnostic with policy name'
+    );
+}
+
+{
+    my $text = 't/test-data/file with spaces: Found a constant: 12 '
+        . 'at line 141, column 36.';
+    eq_or_diff(
+        [ to_editor_args($text) ],
+        [ '+call cursor(141,36)', 't/test-data/file with spaces' ],
+        'perlcritic diagnostic with spaces in the path and a colon in the message'
+    );
+}
+
+{
     my $text        = 'lib/Foo/Bar.pm line 222.';
     my $line_number = Open::This::_maybe_extract_line_number( \$text );
     is( $line_number, 222,              'line_number' );

@@ -265,6 +265,12 @@ sub editor_args_from_parsed_text {
 sub _maybe_extract_line_number {
     my $text = shift;    # scalar ref
 
+    # perlcritic: "Foo.pm: message at line 7, column 11. (Policy: ...)"
+    # Strip the message as well as the location before looking up the file.
+    if ( $$text =~ s{:\s+.*\bat line (\d+), column (\d+)\b.*\z}{} ) {
+        return $1, $2;
+    }
+
     # Ansible: ": line 14, column 16,"
     if ( $$text =~ s{ line (\d+).*, column (\d+).*}{} ) {
         return $1, $2;
@@ -517,6 +523,10 @@ this case.)
 Copy/pasting a C<git-grep> result.
 
     ot lib/Foo/Bar.pm:99 # vim +99 Foo/Bar.pm
+
+Copy/pasting a C<perlcritic> diagnostic with a file name.
+
+    ot 'Foo.pm: Unused variable at line 7, column 11.'
 
 Copy/pasting a partial GitHub URL.
 
