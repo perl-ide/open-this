@@ -1,6 +1,8 @@
 Revision history for Open-This
 
 {{$NEXT}}
+    - Recognize perlcritic diagnostics with a file name, line and column
+      (GH#50).
 
 0.000036  2026-11-11 00:49:32Z
     - Add -h|--help and -v|--version to ot (GH#79) (Olaf Alders)

@@ -35,6 +35,10 @@ Copy/pasting a `git-grep` result.
 
     ot lib/Foo/Bar.pm:99 # vim +99 Foo/Bar.pm
 
+Copy/pasting a `perlcritic` diagnostic with a file name.
+
+    ot 'Foo.pm: Unused variable at line 7, column 11.'
+
 Copy/pasting a partial GitHub URL.
 
     ot lib/Foo/Bar.pm#L100 # vim +100 Foo/Bar.pm
